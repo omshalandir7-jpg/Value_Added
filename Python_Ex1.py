@@ -1,10 +1,12 @@
-class Shopping:
-    def __init__(self,price):
+class Shop:
+    def __init__(self,price,quantity):
         self.price=price
+        self.quantity=quantity
+        self.total=self.price*self.quantity
 
     def __add__(self, other):
-        return (self.price+other.price)
+        return self.total+other.total
 
-apple=Shopping(50)
-banana=Shopping(100)
-print(f"Total bill:{apple+banana}")
+A=Shop(50,2)
+B=Shop(70,3)
+print(f"Total Bill:{A+B}")
